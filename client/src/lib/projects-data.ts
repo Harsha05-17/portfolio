@@ -5,7 +5,7 @@ type Project = {
   description: string;
   technologies: Technology[];
   outcome: string;
-  githubUrl: string;
+  githubUrl?: string;
   fullWidth?: boolean;
 };
 
@@ -18,11 +18,11 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/Harsha05-17"
   },
   {
-    title: "MindScribe: Thought-to-Text Simulation App",
-    description: "Converted EEG brainwave signals into meaningful text.",
-    technologies: ["Next.js", "Node.js", "Supabase", "TensorFlow", "OpenCV", "EEG Processing"],
-    outcome: "Innovative interface for interpreting brain activity as text.",
-    githubUrl: "https://github.com/Harsha05-17"
+    title: "Mindscribe: Assistive Communication Prototype",
+    description: "A browser-based communication board with editable quick phrases, speech synthesis, and locally stored notes.",
+    technologies: ["React", "TypeScript", "Vite", "Browser SpeechSynthesis", "Accessibility"],
+    outcome: "Provides user-controlled message composition and speech output. The current public build does not decode EEG signals or infer thoughts.",
+    githubUrl: "https://github.com/Harsha05-17/Mindscribe"
   },
   {
     title: "Guesthouse Management System",
@@ -47,9 +47,9 @@ export const projectsData: Project[] = [
   },
   {
     title: "Hopin - An Event-based and Intra-Campus Transportation System",
-    description: "Enabled smart ride coordination and AI-based cost splitting, reducing transport delays by 40% and improving user satisfaction to 98%.",
+    description: "A campus event and transportation coordination concept exploring ride matching and cost sharing.",
     technologies: ["Next.js", "Tailwind CSS", "Node.js", "Supabase", "Mapbox API", "Gemini API"],
-    outcome: "Streamlined event ride coordination through AI-powered route optimization and cost splitting, enhancing travel efficiency, reducing expenses, and simplifying ride-sharing logistics for large campus communities.",
+    outcome: "Explores ways to coordinate event travel and share transportation costs within a campus community.",
     githubUrl: "https://github.com/Harsha05-17"
   }
 ];
