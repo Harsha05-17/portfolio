@@ -25,6 +25,11 @@ jobs:
         run: npm ci
       - name: Apply non-breaking npm security fixes
         run: npm audit fix || echo "Some advisories require manual or major-version remediation."
+      - name: Report remaining advisories
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const r=require("./npm-audit.json"); console.log("Remaining totals:", JSON.stringify(r.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(r.vulnerabilities ?? {})) console.log(item.severity.toUpperCase()+" | "+name+" | direct="+item.isDirect+" | range="+item.range+" | fix="+JSON.stringify(item.fixAvailable));'
       - name: Validate updated lockfile
         run: npm ci
       - name: Type-check
