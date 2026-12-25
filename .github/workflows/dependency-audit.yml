@@ -46,3 +46,5 @@ jobs:
               ].join(" | "));
             }
           '
+      - name: Fail on high and critical advisories
+        run: npm audit --audit-level=high
