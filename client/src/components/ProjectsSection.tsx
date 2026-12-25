@@ -67,15 +67,17 @@ const ProjectsSection = forwardRef<HTMLElement>(
                   <p className="text-gray-300 dark:text-gray-700 mb-4">{project.outcome}</p>
                   
                   <div className="flex justify-end">
-                    <a 
-                      href={project.githubUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="inline-flex items-center gap-2 text-[#B026FF] hover:text-[#54E8FF] transition-colors"
-                    >
-                      <i className="fab fa-github text-lg"></i>
-                      <span>View on GitHub</span>
-                    </a>
+                    {project.githubUrl && (
+                      <a 
+                        href={project.githubUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex items-center gap-2 text-[#B026FF] hover:text-[#54E8FF] transition-colors"
+                      >
+                        <i className="fab fa-github text-lg"></i>
+                        <span>View source</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
